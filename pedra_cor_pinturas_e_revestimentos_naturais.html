@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedra &amp; Cor — Pinturas e Revestimentos Naturais</title>
+  <meta name="description" content="Texturas naturais e acabamento impecável para transformar cada ambiente. Especialistas em pedras naturais, pinturas de alto padrão e efeitos decorativos." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter e Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Biblioteca leve para geração real e escaneável de QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ardosia: {
+              DEFAULT: '#364148',
+              dark: '#262E33',
+              light: '#4B5962',
+            },
+            terracota: {
+              DEFAULT: '#B85D3B',
+              dark: '#96492D',
+              light: '#D07553',
+            },
+            areia: {
+              DEFAULT: '#C7A882',
+              dark: '#A98A64',
+              light: '#DEC6A8',
+            },
+            gelo: {
+              DEFAULT: '#F4F3EF',
+              dark: '#E6E4DD',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gelo text-ardosia font-sans antialiased selection:bg-terracota selection:text-white overflow-x-hidden">
+
+  <!-- Notificação Flutuante (Toast / Message Box) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABEÇALHO (NAVBAR)                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-gelo/95 backdrop-blur-md border-b border-ardosia/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logotipo Vetorial Oficial -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-white shadow-sm border border-ardosia/10 p-1.5 group-hover:shadow-md transition">
+            <!-- SVG Customizado: Blocos de pedra empilhada + Pincelada em Terracota -->
+            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo Pedra e Cor">
+              <!-- Base pedra esquerda (Terracota) -->
+              <polygon points="12,82 46,82 43,66 18,66" fill="#B85D3B" />
+              <!-- Base pedra direita (Bege Areia) -->
+              <polygon points="49,82 74,82 70,60 47,63" fill="#C7A882" />
+              <!-- Bloco médio esquerdo (Cinza Ardósia) -->
+              <polygon points="19,62 44,62 46,47 22,47" fill="#364148" />
+              <!-- Bloco médio direito (Terracota) -->
+              <polygon points="48,59 68,57 65,45 49,47" fill="#B85D3B" />
+              <!-- Bloco superior esquerdo (Bege Areia) -->
+              <polygon points="25,44 43,44 43,32 27,32" fill="#C7A882" />
+              <!-- Bloco superior direito (Cinza Ardósia) -->
+              <polygon points="46,44 63,43 60,31 46,32" fill="#364148" />
+              <!-- Topo (Terracota) -->
+              <polygon points="31,29 55,29 54,19 33,22" fill="#B85D3B" />
+              <!-- Pincelada artística em Terracota -->
+              <path d="M68 52 C74 39, 86 38, 82 50 C79 58, 72 67, 73 79 C70 69, 73 59, 79 49 C82 43, 74 44, 68 52 Z" fill="#B85D3B" />
+              <path d="M74 63 C83 56, 92 43, 95 26 C95 43, 88 57, 75 67 Z" fill="#B85D3B" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-ardosia leading-none">
+              PEDRA <span class="text-terracota">&amp;</span> COR
+            </span>
+            <span class="text-[11px] font-medium uppercase tracking-widest text-ardosia/70 mt-1">
+              Pinturas &amp; Revestimentos
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="text-sm font-semibold text-ardosia/80 hover:text-terracota transition">Início</a>
+          <a href="#servicos" class="text-sm font-semibold text-ardosia/80 hover:text-terracota transition">Serviços</a>
+          <a href="#catalogo" class="text-sm font-semibold text-ardosia/80 hover:text-terracota transition">Catálogo &amp; Galeria</a>
+          <a href="#orcamento" class="text-sm font-semibold text-ardosia/80 hover:text-terracota transition">Orçamento</a>
+          <a href="#contato" class="text-sm font-semibold text-ardosia/80 hover:text-terracota transition">Contato &amp; QR</a>
+        </nav>
+
+        <!-- Botão Destaque + Menu Mobile Trigger -->
+        <div class="flex items-center gap-3">
+          <a href="#orcamento" class="hidden sm:inline-flex items-center gap-2 bg-terracota hover:bg-terracota-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition">
+            <span>Solicitar Orçamento</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-ardosia/15 text-ardosia hover:bg-gelo-dark transition">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-ardosia/10 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ardosia hover:bg-gelo">Início</a>
+      <a href="#servicos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ardosia hover:bg-gelo">Serviços</a>
+      <a href="#catalogo" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ardosia hover:bg-gelo">Catálogo &amp; Galeria</a>
+      <a href="#orcamento" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ardosia hover:bg-gelo">Orçamento</a>
+      <a href="#contato" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ardosia hover:bg-gelo">Contato, Gmail &amp; QR</a>
+      <div class="pt-2">
+        <a href="#orcamento" class="mobile-nav-link block w-full text-center bg-terracota text-white font-semibold py-3.5 rounded-xl shadow">
+          Solicitar Orçamento Gratuito
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-28">
+    <!-- Elemento decorativo sutil de fundo -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-areia/20 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-terracota/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Coluna de Texto -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-areia/40 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracota"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ardosia">
+              Revestimentos Naturais &amp; Pintura de Alto Padrão
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-ardosia leading-[1.12] tracking-tight">
+            Texturas naturais e acabamento impecável para <span class="text-terracota">transformar cada ambiente.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ardosia/80 max-w-2xl leading-relaxed">
+            Unimos a nobreza rústica das pedras naturais selecionadas à precisão técnica das pinturas residenciais, comerciais e efeitos decorativos exclusivos. Do projeto à entrega final com limpeza e garantia.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#orcamento" class="inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracota-dark text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-terracota/25 transition">
+              <span>Pedir Orçamento</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#servicos" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-ardosia hover:text-white text-ardosia font-bold px-7 py-4 rounded-2xl border border-ardosia/20 shadow-sm transition">
+              <span>Ver Serviços</span>
+            </a>
+          </div>
+
+          <!-- Métricas e Selos de Confiança -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ardosia/10 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-ardosia">+350</p>
+              <p class="text-xs sm:text-sm text-ardosia/70 font-medium">Obras Entregues</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-terracota">100%</p>
+              <p class="text-xs sm:text-sm text-ardosia/70 font-medium">Pedras Selecionadas</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-ardosia">5 Anos</p>
+              <p class="text-xs sm:text-sm text-ardosia/70 font-medium">Garantia Técnica</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual (Painel Arquitetônico Interativo de Texturas Naturais) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white p-4 sm:p-6 rounded-3xl shadow-xl border border-ardosia/10">
+            <!-- Composição visual em SVG representando parede de pedra natural + pintura terracota/areia -->
+            <div class="rounded-2xl overflow-hidden bg-ardosia aspect-[4/4] relative flex flex-col justify-between p-6 text-white">
+              <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="stoneMosaic" width="120" height="100" patternUnits="userSpaceOnUse">
+                    <rect width="120" height="100" fill="#2E373D" />
+                    <rect x="4" y="4" width="54" height="28" rx="3" fill="#3B474F" />
+                    <rect x="62" y="4" width="54" height="42" rx="3" fill="#46535C" />
+                    <rect x="4" y="36" width="34" height="30" rx="3" fill="#B85D3B" opacity="0.88" />
+                    <rect x="42" y="36" width="16" height="30" rx="3" fill="#C7A882" opacity="0.85" />
+                    <rect x="62" y="50" width="54" height="22" rx="3" fill="#343F46" />
+                    <rect x="4" y="70" width="68" height="26" rx="3" fill="#414E56" />
+                    <rect x="76" y="76" width="40" height="20" rx="3" fill="#C7A882" opacity="0.7" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="400" fill="url(#stoneMosaic)" />
+                <!-- Faixa arquitetônica lisa em cimento/areia -->
+                <polygon points="250,0 400,0 400,400 190,400" fill="#F4F3EF" opacity="0.96" />
+                <polygon points="242,0 254,0 194,400 182,400" fill="#B85D3B" />
+              </svg>
+
+              <!-- Tag superior no card -->
+              <div class="relative z-10 flex justify-between items-start">
+                <span class="bg-ardosia/90 backdrop-blur-sm text-gelo text-xs font-semibold px-3 py-1.5 rounded-xl border border-white/15">
+                  Composição Pedra &amp; Cor
+                </span>
+                <span class="bg-terracota text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">
+                  Alto Padrão
+                </span>
+              </div>
+
+              <!-- Card flutuante inferior -->
+              <div class="relative z-10 bg-white/95 backdrop-blur-md text-ardosia p-4 rounded-2xl shadow-lg border border-ardosia/10">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-terracota">Harmonia de Materiais</p>
+                    <p class="text-sm font-bold text-ardosia mt-0.5">Pedra Ferro + Pintura Mineral Fosca</p>
+                  </div>
+                  <a href="#catalogo" class="shrink-0 w-10 h-10 rounded-xl bg-ardosia text-white flex items-center justify-center hover:bg-terracota transition" title="Explorar Catálogo">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SEÇÃO DE SERVIÇOS                                                  -->
+  <!-- ===================================================================== -->
+  <section id="servicos" class="py-16 sm:py-24 bg-white border-y border-ardosia/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracota">Nossas Especialidades</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ardosia mt-2">
+          Soluções completas em pedras e pintura
+        </h2>
+        <p class="text-ardosia/75 mt-3 text-base sm:text-lg">
+          Mão de obra especializada, assentamento preciso e preparação rigorosa de superfícies para máxima durabilidade estética e estrutural.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1: Revestimento em Pedras Naturais -->
+        <div class="bg-gelo rounded-3xl p-7 sm:p-8 border border-ardosia/10 hover:border-terracota/40 hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ardosia text-areia flex items-center justify-center mb-6 shadow-sm">
+              <!-- Ícone SVG: Pedras Empilhadas -->
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18l-2-4H5l-2 4z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 14h14l-1.5-4h-11L5 14z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 10h9l-1-4h-7l-1 4z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-ardosia mb-3">
+              Revestimento em Pedras Naturais
+            </h3>
+            <p class="text-sm text-ardosia/80 leading-relaxed mb-5">
+              Assentamento técnico com argamassa colante específica, paginação alinhada e impermeabilização hidrorrepelente para áreas internas e externas.
+            </p>
+            <ul class="space-y-2.5 text-sm font-medium text-ardosia">
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Pedra Ferro e Basalto Rústico
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Pedra São Tomé (atérmica para piscinas)
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Pedra Madeira, Moledo e Travertino
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Seixos naturais e mosaicos telados
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-ardosia/10">
+            <button type="button" onclick="selecionarServicoParaOrcamento('Revestimento em Pedras Naturais')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-ardosia text-ardosia hover:text-white font-bold text-sm border border-ardosia/15 transition">
+              Orçar Revestimento &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Pintura Residencial e Comercial -->
+        <div class="bg-gelo rounded-3xl p-7 sm:p-8 border border-ardosia/10 hover:border-terracota/40 hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-terracota text-white flex items-center justify-center mb-6 shadow-sm">
+              <!-- Ícone SVG: Rolo de Pintura -->
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="14" height="6" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 6h2a2 2 0 012 2v2a2 2 0 01-2 2h-7v3" />
+                <rect x="10" y="15" width="4" height="6" rx="1" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-ardosia mb-3">
+              Pintura Residencial e Comercial
+            </h3>
+            <p class="text-sm text-ardosia/80 leading-relaxed mb-5">
+              Execução limpa com proteção total de pisos e mobiliário, lixamento mecanizado sem poeira e tintas premium de alta lavabilidade e resistência solar.
+            </p>
+            <ul class="space-y-2.5 text-sm font-medium text-ardosia">
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Pintura interna acrílica, acetinada e fosca
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Pintura externa de fachadas e muros
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Impermeabilização emborrachada anti-fissuras
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Massa corrida, massa acrílica e esmaltes
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-ardosia/10">
+            <button type="button" onclick="selecionarServicoParaOrcamento('Pintura Residencial e Comercial')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-ardosia text-ardosia hover:text-white font-bold text-sm border border-ardosia/15 transition">
+              Orçar Pintura &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Efeitos Decorativos -->
+        <div class="bg-gelo rounded-3xl p-7 sm:p-8 border border-ardosia/10 hover:border-terracota/40 hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-areia text-ardosia flex items-center justify-center mb-6 shadow-sm">
+              <!-- Ícone SVG: Espátula / Textura Artística -->
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5l6 6-7.5 7.5-6-6 7.5-7.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l-5.5 5.5a1.5 1.5 0 002.1 2.1L12 16" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12.5 5.5l6 6" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-ardosia mb-3">
+              Efeitos Decorativos Exclusivos
+            </h3>
+            <p class="text-sm text-ardosia/80 leading-relaxed mb-5">
+              Acabamentos artesanais aplicados por profissionais certificados para criar paredes protagonistas com profundidade, brilho natural ou toque rústico.
+            </p>
+            <ul class="space-y-2.5 text-sm font-medium text-ardosia">
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Cimento Queimado aveludado ou rústico
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Marmorato e Stucco Veneziano
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Textura Projetada e Grafiato
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                Lamato e cristal brilho mineral
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-ardosia/10">
+            <button type="button" onclick="selecionarServicoParaOrcamento('Efeitos Decorativos')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-ardosia text-ardosia hover:text-white font-bold text-sm border border-ardosia/15 transition">
+              Orçar Efeito Decorativo &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CATÁLOGO INTERATIVO DE PEDRAS E ACABAMENTOS                        -->
+  <!-- ===================================================================== -->
+  <section id="catalogo" class="py-16 sm:py-24 bg-gelo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracota">Mostruário Digital</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ardosia mt-2">
+            Catálogo de Pedras &amp; Acabamentos
+          </h2>
+          <p class="text-ardosia/75 mt-2 max-w-2xl">
+            Filtre por categoria, explore as texturas e clique em <strong>"Selecionar para Orçamento"</strong> para preencher automaticamente sua solicitação.
+          </p>
+        </div>
+
+        <!-- Botões de Filtro -->
+        <div class="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-ardosia/10 shadow-sm self-start">
+          <button type="button" data-filter="todos" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-bold bg-ardosia text-white transition">
+            Todos (8)
+          </button>
+          <button type="button" data-filter="pedras" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold text-ardosia hover:bg-gelo transition">
+            Pedras Naturais (5)
+          </button>
+          <button type="button" data-filter="pinturas" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold text-ardosia hover:bg-gelo transition">
+            Pinturas &amp; Efeitos (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinâmico do Catálogo -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Os cards serão renderizados via JavaScript com texturas SVG exclusivas -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SEÇÃO DE CONTATO, GMAIL & QR CODE                                  -->
+  <!-- ===================================================================== -->
+  <section id="contato" class="py-16 sm:py-24 bg-ardosia text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Lado Esquerdo: Informações de Contato & Gmail Oficial -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-areia">
+            Atendimento Direto &amp; Digital
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            Fale com nossa equipe técnica ou envie seu projeto por e-mail
+          </h2>
+          <p class="text-gelo/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Envie plantas, fotos do ambiente ou medidas aproximadas diretamente para nosso Gmail oficial. Respondemos com agilidade e agendamento de visita técnica.
+          </p>
+
+          <!-- Card de Destaque do Gmail Oficial -->
+          <div class="bg-ardosia-dark/90 border border-white/15 rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-terracota text-white flex items-center justify-center shrink-0">
+                <!-- Ícone Gmail / Envelope -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-areia">E-mail Oficial Gmail</p>
+                <p id="official-gmail-text" class="text-lg sm:text-xl font-extrabold text-white truncate mt-0.5">
+                  contato.pedraecor@gmail.com
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" id="copy-gmail-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-ardosia hover:bg-areia hover:text-ardosia font-bold text-sm transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copy-gmail-label">Copiar Gmail</span>
+              </button>
+
+              <a href="mailto:contato.pedraecor@gmail.com?subject=Or%C3%A7amento%20-%20Pedra%20%26%20Cor" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-terracota hover:bg-terracota-dark text-white font-bold text-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span>Abrir no Gmail / E-mail</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Informações adicionais -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm text-gelo/85">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-areia shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-bold text-white">Horário de Atendimento</p>
+                <p class="text-xs text-gelo/70">Seg a Sex: 08h às 18h | Sáb: 08h às 12h</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-areia shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-bold text-white">Atendimento Regional</p>
+                <p class="text-xs text-gelo/70">Obras residenciais, comerciais e condomínios</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lado Direito: QR Code Funcional Estilizado na Paleta da Marca -->
+        <div class="lg:col-span-5">
+          <div class="bg-gelo text-ardosia rounded-3xl p-7 sm:p-8 shadow-2xl border-4 border-areia/40 text-center max-w-md mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracota/10 text-terracota text-xs font-extrabold uppercase tracking-wider mb-3">
+              Acesso Rápido via Celular
+            </div>
+            <h3 class="text-xl font-extrabold text-ardosia">QR Code Oficial Pedra &amp; Cor</h3>
+            <p class="text-xs sm:text-sm text-ardosia/75 mt-1 mb-5">
+              Aponte a câmera do seu celular para iniciar um e-mail direto para <strong>contato.pedraecor@gmail.com</strong>.
+            </p>
+
+            <!-- Container do QR Code com Emblema Central -->
+            <div class="relative inline-flex items-center justify-center p-4 bg-white rounded-2xl shadow-inner border-2 border-ardosia/15 mx-auto">
+              <!-- Cantos decorativos em Terracota -->
+              <span class="absolute top-2 left-2 w-4 h-4 border-t-4 border-l-4 border-terracota rounded-tl"></span>
+              <span class="absolute top-2 right-2 w-4 h-4 border-t-4 border-r-4 border-terracota rounded-tr"></span>
+              <span class="absolute bottom-2 left-2 w-4 h-4 border-b-4 border-l-4 border-terracota rounded-bl"></span>
+              <span class="absolute bottom-2 right-2 w-4 h-4 border-b-4 border-r-4 border-terracota rounded-br"></span>
+
+              <!-- QR Code gerado dinamicamente aqui -->
+              <div id="qrcode-render" class="flex items-center justify-center"></div>
+
+              <!-- Emblema Central Vetorial (Pedra + Pincel) -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-12 h-12 rounded-xl bg-white p-1.5 shadow-md border-2 border-terracota flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="12,82 46,82 43,66 18,66" fill="#B85D3B" />
+                    <polygon points="49,82 74,82 70,60 47,63" fill="#C7A882" />
+                    <polygon points="19,62 44,62 46,47 22,47" fill="#364148" />
+                    <polygon points="48,59 68,57 65,45 49,47" fill="#B85D3B" />
+                    <polygon points="31,29 55,29 54,19 33,22" fill="#364148" />
+                    <path d="M74 63 C83 56, 92 43, 95 26 C95 43, 88 57, 75 67 Z" fill="#B85D3B" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botão para Baixar o QR Code em PNG de Alta Qualidade -->
+            <div class="mt-6 flex flex-col gap-2.5">
+              <button type="button" id="download-qr-btn" class="w-full inline-flex items-center justify-center gap-2 bg-ardosia hover:bg-terracota text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Baixar QR Code (PNG)</span>
+              </button>
+              <span class="text-[11px] text-ardosia/60 font-medium">
+                Pronto para impressão em cartões de visita, uniformes e placas de obra.
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FORMULÁRIO INTERATIVO DE ORÇAMENTO                                 -->
+  <!-- ===================================================================== -->
+  <section id="orcamento" class="py-16 sm:py-24 bg-gelo">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracota">Simulador &amp; Proposta</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ardosia mt-2">
+          Solicite seu Orçamento Personalizado
+        </h2>
+        <p class="text-ardosia/75 mt-2">
+          Preencha os dados do seu ambiente para visualizar uma estimativa imediata de investimento e receber nossa proposta formal.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-ardosia/10 p-6 sm:p-10">
+        <form id="quote-form" class="space-y-6" novalidate>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Nome -->
+            <div>
+              <label for="client-name" class="block text-sm font-bold text-ardosia mb-2">Nome Completo *</label>
+              <input type="text" id="client-name" required placeholder="Ex: Mariana Oliveira" class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia placeholder:text-ardosia/40 focus:outline-none focus:border-terracota focus:bg-white transition" />
+            </div>
+
+            <!-- Telefone / WhatsApp -->
+            <div>
+              <label for="client-phone" class="block text-sm font-bold text-ardosia mb-2">Telefone / WhatsApp *</label>
+              <input type="tel" id="client-phone" required placeholder="(00) 90000-0000" class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia placeholder:text-ardosia/40 focus:outline-none focus:border-terracota focus:bg-white transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- E-mail do Cliente -->
+            <div>
+              <label for="client-email" class="block text-sm font-bold text-ardosia mb-2">Seu E-mail *</label>
+              <input type="email" id="client-email" required placeholder="voce@exemplo.com" class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia placeholder:text-ardosia/40 focus:outline-none focus:border-terracota focus:bg-white transition" />
+            </div>
+
+            <!-- Cidade / Bairro -->
+            <div>
+              <label for="client-location" class="block text-sm font-bold text-ardosia mb-2">Cidade / Bairro *</label>
+              <input type="text" id="client-location" required placeholder="Ex: Florianópolis - Centro" class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia placeholder:text-ardosia/40 focus:outline-none focus:border-terracota focus:bg-white transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Tipo de Serviço -->
+            <div>
+              <label for="service-type" class="block text-sm font-bold text-ardosia mb-2">Tipo de Serviço / Revestimento *</label>
+              <select id="service-type" class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia font-medium focus:outline-none focus:border-terracota focus:bg-white transition">
+                <option value="Revestimento em Pedras Naturais">Revestimento em Pedras Naturais</option>
+                <option value="Pedra Ferro (Filete / Rústica)">Pedra Ferro (Filete / Rústica)</option>
+                <option value="Pedra São Tomé (Piscinas / Pisos)">Pedra São Tomé (Piscinas / Pisos)</option>
+                <option value="Pedra Madeira ou Moledo">Pedra Madeira ou Moledo</option>
+                <option value="Travertino ou Seixos Naturais">Travertino ou Seixos Naturais</option>
+                <option value="Pintura Residencial e Comercial">Pintura Residencial e Comercial</option>
+                <option value="Efeitos Decorativos">Efeitos Decorativos (Cimento Queimado / Marmorato)</option>
+                <option value="Projeto Completo (Pedras + Pintura)">Projeto Completo (Pedras + Pintura)</option>
+              </select>
+            </div>
+
+            <!-- Metragem Aproximada -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="area-sqm" class="text-sm font-bold text-ardosia">Metragem Aproximada (m²) *</label>
+                <span id="area-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-terracota/15 text-terracota">25 m²</span>
+              </div>
+              <input type="number" id="area-sqm" min="1" max="5000" value="25" required class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia font-bold focus:outline-none focus:border-terracota focus:bg-white transition" />
+            </div>
+          </div>
+
+          <!-- Painel de Estimativa Instantânea -->
+          <div class="bg-gelo rounded-2xl p-5 border border-areia/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-terracota">Estimativa Preliminar de Mão de Obra &amp; Execução</p>
+              <p id="estimate-range" class="text-2xl sm:text-3xl font-extrabold text-ardosia mt-1">
+                R$ 3.500,00 — R$ 4.750,00
+              </p>
+              <p class="text-xs text-ardosia/65 mt-1">
+                *Valor referencial calculado automaticamente pela metragem. O orçamento definitivo considera tipo de pedra, altura e preparo da superfície.
+              </p>
+            </div>
+            <div class="shrink-0 bg-white px-4 py-3 rounded-xl border border-ardosia/10 text-right">
+              <p class="text-[11px] font-semibold text-ardosia/60">Prazo médio estimado</p>
+              <p id="estimate-days" class="text-sm font-extrabold text-ardosia">3 a 5 dias úteis</p>
+            </div>
+          </div>
+
+          <!-- Detalhes do Projeto -->
+          <div>
+            <label for="project-details" class="block text-sm font-bold text-ardosia mb-2">Detalhes do Projeto (opcional)</label>
+            <textarea id="project-details" rows="3" placeholder="Conte se é parede interna, fachada externa, área gourmet, muro ou piscina..." class="w-full px-4 py-3.5 rounded-xl bg-gelo border border-ardosia/15 text-ardosia placeholder:text-ardosia/40 focus:outline-none focus:border-terracota focus:bg-white transition"></textarea>
+          </div>
+
+          <!-- Botões de Envio -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracota-dark text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-terracota/25 transition cursor-pointer">
+              <span>Enviar Solicitação de Orçamento</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Caixa de Confirmação após Envio -->
+        <div id="quote-confirmation" class="hidden mt-8 p-6 rounded-2xl bg-ardosia text-white space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-terracota text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold">Solicitação registrada com sucesso!</h3>
+              <p id="confirmation-summary" class="text-sm text-gelo/85 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a id="send-via-gmail-link" href="mailto:contato.pedraecor@gmail.com" class="inline-flex items-center gap-2 bg-terracota hover:bg-terracota-dark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+              <span>Encaminhar Resumo Direto no Gmail</span>
+            </a>
+            <button type="button" onclick="resetQuoteForm()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+              <span>Novo Cálculo</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. RODAPÉ                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-ardosia-dark text-gelo/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Marca -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="12,82 46,82 43,66 18,66" fill="#B85D3B" />
+                <polygon points="49,82 74,82 70,60 47,63" fill="#C7A882" />
+                <polygon points="19,62 44,62 46,47 22,47" fill="#364148" />
+                <polygon points="48,59 68,57 65,45 49,47" fill="#B85D3B" />
+                <polygon points="31,29 55,29 54,19 33,22" fill="#B85D3B" />
+                <path d="M74 63 C83 56, 92 43, 95 26 C95 43, 88 57, 75 67 Z" fill="#B85D3B" />
+              </svg>
+            </div>
+            <span class="text-xl font-extrabold text-white tracking-tight">
+              PEDRA <span class="text-terracota">&amp;</span> COR
+            </span>
+          </div>
+          <p class="text-sm text-gelo/70 max-w-sm leading-relaxed">
+            Texturas naturais e acabamento impecável para transformar cada ambiente. Especialistas em pedras naturais, pinturas e efeitos decorativos.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="md:col-span-3 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-areia">Navegação</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
+            <li><a href="#servicos" class="hover:text-white transition">Serviços</a></li>
+            <li><a href="#catalogo" class="hover:text-white transition">Catálogo &amp; Galeria</a></li>
+            <li><a href="#orcamento" class="hover:text-white transition">Simulador de Orçamento</a></li>
+            <li><a href="#contato" class="hover:text-white transition">Contato &amp; QR Code</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato Oficial -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-areia">Contato Oficial</p>
+          <a href="mailto:contato.pedraecor@gmail.com" class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-areia transition break-all">
+            <svg class="w-4 h-4 text-terracota shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>contato.pedraecor@gmail.com</span>
+          </a>
+          <p class="text-xs text-gelo/60">
+            Solicite visitas técnicas e orçamentos sem compromisso.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gelo/55">
+        <p>&copy; <span id="current-year">2026</span> Pedra &amp; Cor — Pinturas e Revestimentos Naturais. Todos os direitos reservados.</p>
+        <p>Identidade Visual: Cinza Ardósia, Terracota &amp; Bege Areia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS INTERATIVOS                                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DO CATÁLOGO DE PEDRAS E ACABAMENTOS
+    // -----------------------------------------------------------------------
+    const catalogItems = [
+      {
+        id: 'pedra-ferro',
+        nome: 'Pedra Ferro Filete',
+        categoria: 'pedras',
+        categoriaLabel: 'Pedra Natural',
+        aplicacao: 'Fachadas, muros, salas e lareiras',
+        descricao: 'Tonalidade escura com oxidação natural ferruginosa, alta resistência e visual contemporâneo.',
+        servicoOrcamento: 'Pedra Ferro (Filete / Rústica)',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#282E33"/>
+            <rect x="0" y="0" width="65" height="22" fill="#364148"/>
+            <rect x="68" y="0" width="80" height="22" fill="#4B3832"/>
+            <rect x="151" y="0" width="49" height="22" fill="#2F383E"/>
+            <rect x="0" y="25" width="42" height="22" fill="#5A3D31"/>
+            <rect x="45" y="25" width="90" height="22" fill="#364148"/>
+            <rect x="138" y="25" width="62" height="22" fill="#434E56"/>
+            <rect x="0" y="50" width="82" height="22" fill="#3B454C"/>
+            <rect x="85" y="50" width="55" height="22" fill="#6E4735"/>
+            <rect x="143" y="50" width="57" height="22" fill="#313A40"/>
+            <rect x="0" y="75" width="55" height="22" fill="#4A3B35"/>
+            <rect x="58" y="75" width="88" height="22" fill="#364148"/>
+            <rect x="149" y="75" width="51" height="22" fill="#5E4032"/>
+            <rect x="0" y="100" width="95" height="20" fill="#2E373D"/>
+            <rect x="98" y="100" width="102" height="20" fill="#3F4B53"/>
+          </svg>`
+      },
+      {
+        id: 'pedra-sao-tome',
+        nome: 'Pedra São Tomé',
+        categoria: 'pedras',
+        categoriaLabel: 'Pedra Natural',
+        aplicacao: 'Bordas de piscina, decks e áreas gourmet',
+        descricao: 'Quartzito claro de baixa absorção térmica e antiderrapante, ideal para áreas molhadas ao sol.',
+        servicoOrcamento: 'Pedra São Tomé (Piscinas / Pisos)',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#DCD6C8"/>
+            <rect x="2" y="2" width="96" height="56" rx="2" fill="#EAE5D9"/>
+            <rect x="102" y="2" width="96" height="56" rx="2" fill="#E2DCCE"/>
+            <rect x="2" y="62" width="64" height="56" rx="2" fill="#E5DFD2"/>
+            <rect x="70" y="62" width="128" height="56" rx="2" fill="#EFECE3"/>
+          </svg>`
+      },
+      {
+        id: 'pedra-madeira',
+        nome: 'Pedra Madeira Terracota',
+        categoria: 'pedras',
+        categoriaLabel: 'Pedra Natural',
+        aplicacao: 'Muros, colunas, garagens e fachadas',
+        descricao: 'Veios orgânicos em tons terrosos e amarelados que trazem calor e rusticidade arquitetônica.',
+        servicoOrcamento: 'Pedra Madeira ou Moledo',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#8C583A"/>
+            <rect x="0" y="0" width="98" height="36" fill="#B85D3B"/>
+            <rect x="102" y="0" width="98" height="36" fill="#C7A882"/>
+            <rect x="0" y="40" width="62" height="38" fill="#C49A6C"/>
+            <rect x="66" y="40" width="134" height="38" fill="#A65233"/>
+            <rect x="0" y="82" width="118" height="38" fill="#B85D3B"/>
+            <rect x="122" y="82" width="78" height="38" fill="#D1B28C"/>
+          </svg>`
+      },
+      {
+        id: 'pedra-moledo',
+        nome: 'Pedra Moledo Rústica',
+        categoria: 'pedras',
+        categoriaLabel: 'Pedra Natural',
+        aplicacao: 'Paredes de destaque, jardins e cascatas',
+        descricao: 'Blocos irregulares de granito natural com alto relevo escultórico e presença marcante.',
+        servicoOrcamento: 'Pedra Madeira ou Moledo',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#4B555C"/>
+            <polygon points="4,4 72,8 64,56 6,52" fill="#7C858B"/>
+            <polygon points="78,6 146,4 140,48 72,54" fill="#92999E"/>
+            <polygon points="150,6 196,8 194,62 146,52" fill="#69737A"/>
+            <polygon points="6,58 84,60 76,114 4,116" fill="#8D9499"/>
+            <polygon points="88,56 154,56 148,116 82,114" fill="#6D777E"/>
+            <polygon points="158,64 196,66 196,116 152,116" fill="#9EA4A8"/>
+          </svg>`
+      },
+      {
+        id: 'travertino-bruto',
+        nome: 'Travertino & Seixos',
+        categoria: 'pedras',
+        categoriaLabel: 'Pedra Natural',
+        aplicacao: 'Lavabos, salas de estar, jardins e espelhos d’água',
+        descricao: 'Porosidade natural elegante em bege areia combinada com seixos rolados selecionados.',
+        servicoOrcamento: 'Travertino ou Seixos Naturais',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#C7A882"/>
+            <rect x="0" y="0" width="200" height="38" fill="#D5BC9B"/>
+            <rect x="0" y="41" width="200" height="38" fill="#C7A882"/>
+            <rect x="0" y="82" width="200" height="38" fill="#DEC7A8"/>
+            <line x1="25" y1="15" x2="65" y2="15" stroke="#A98A64" stroke-width="2" stroke-linecap="round"/>
+            <line x1="115" y1="58" x2="165" y2="58" stroke="#A98A64" stroke-width="2" stroke-linecap="round"/>
+            <line x1="45" y1="98" x2="95" y2="98" stroke="#A98A64" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'cimento-queimado',
+        nome: 'Cimento Queimado Mineral',
+        categoria: 'pinturas',
+        categoriaLabel: 'Efeito Decorativo',
+        aplicacao: 'Salas, quartos, escritórios e áreas comerciais',
+        descricao: 'Nuances suaves em cinza ardósia com toque aveludado e proteção fosca lavável.',
+        servicoOrcamento: 'Efeitos Decorativos',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="cqGrad" cx="35%" cy="35%" r="75%">
+                <stop offset="0%" stop-color="#8B959C"/>
+                <stop offset="55%" stop-color="#69747C"/>
+                <stop offset="100%" stop-color="#4B555C"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="120" fill="url(#cqGrad)"/>
+            <ellipse cx="145" cy="80" rx="55" ry="32" fill="#9AA3A9" opacity="0.25"/>
+            <ellipse cx="50" cy="30" rx="45" ry="25" fill="#364148" opacity="0.22"/>
+          </svg>`
+      },
+      {
+        id: 'marmorato-terracota',
+        nome: 'Marmorato & Stucco',
+        categoria: 'pinturas',
+        categoriaLabel: 'Efeito Decorativo',
+        aplicacao: 'Halls de entrada, paredes de TV e lavabos',
+        descricao: 'Acabamento marmorizado polido com profundidade visual e brilho acetinado sofisticado.',
+        servicoOrcamento: 'Efeitos Decorativos',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#B85D3B"/>
+            <path d="M0 30 Q60 10 110 55 T200 40 L200 120 L0 120 Z" fill="#C97352" opacity="0.55"/>
+            <path d="M0 75 Q75 45 130 90 T200 70" stroke="#F4F3EF" stroke-width="1.5" fill="none" opacity="0.45"/>
+            <path d="M20 0 Q90 60 160 120" stroke="#DEC6A8" stroke-width="2" fill="none" opacity="0.35"/>
+          </svg>`
+      },
+      {
+        id: 'pintura-emborrachada',
+        nome: 'Pintura Acrílica & Fachadas',
+        categoria: 'pinturas',
+        categoriaLabel: 'Pintura Alto Padrão',
+        aplicacao: 'Fachadas externas, muros e ambientes internos',
+        descricao: 'Película flexível de alta cobertura, resistente à maresia, chuva e raios UV.',
+        servicoOrcamento: 'Pintura Residencial e Comercial',
+        svgTexture: `
+          <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#F4F3EF"/>
+            <rect x="0" y="0" width="66" height="120" fill="#364148"/>
+            <rect x="66" y="0" width="68" height="120" fill="#C7A882"/>
+            <rect x="134" y="0" width="66" height="120" fill="#B85D3B"/>
+          </svg>`
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. RENDERIZAÇÃO E FILTRO DO CATÁLOGO
+    // -----------------------------------------------------------------------
+    const catalogGrid = document.getElementById('catalog-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderCatalog(filter = 'todos') {
+      const filtered = filter === 'todos'
+        ? catalogItems
+        : catalogItems.filter(item => item.categoria === filter);
+
+      catalogGrid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-3xl overflow-hidden border border-ardosia/10 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
+          <div>
+            <!-- Visualização da Textura -->
+            <div class="relative h-44 w-full overflow-hidden bg-ardosia">
+              ${item.svgTexture}
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-ardosia/90 text-white backdrop-blur-sm">
+                ${item.categoriaLabel}
+              </span>
+            </div>
+
+            <!-- Conteúdo -->
+            <div class="p-5">
+              <h3 class="text-lg font-extrabold text-ardosia group-hover:text-terracota transition">
+                ${item.nome}
+              </h3>
+              <p class="text-xs font-semibold text-terracota mt-1">
+                Indicação: ${item.aplicacao}
+              </p>
+              <p class="text-xs sm:text-sm text-ardosia/75 mt-2.5 leading-relaxed">
+                ${item.descricao}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2">
+            <button
+              type="button"
+              onclick="selecionarServicoParaOrcamento('${item.servicoOrcamento}', '${item.nome}')"
+              class="w-full py-2.5 px-4 rounded-xl bg-gelo hover:bg-terracota text-ardosia hover:text-white font-bold text-xs sm:text-sm border border-ardosia/10 transition cursor-pointer"
+            >
+              Selecionar para Orçamento
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-ardosia', 'text-white');
+          b.classList.add('text-ardosia', 'hover:bg-gelo');
+        });
+        btn.classList.add('bg-ardosia', 'text-white');
+        btn.classList.remove('hover:bg-gelo');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    // Inicializa catálogo completo
+    renderCatalog('todos');
+
+    // -----------------------------------------------------------------------
+    // 3. INTEGRAÇÃO CATÁLOGO -> FORMULÁRIO DE ORÇAMENTO
+    // -----------------------------------------------------------------------
+    function selecionarServicoParaOrcamento(servico, itemNome = '') {
+      const select = document.getElementById('service-type');
+      const details = document.getElementById('project-details');
+      const section = document.getElementById('orcamento');
+
+      // Seleciona a opção correspondente
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === servico) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+
+      if (itemNome) {
+        details.value = `Tenho interesse no acabamento: ${itemNome}. `;
+      }
+
+      updateEstimate();
+      section.scrollIntoView({ behavior: 'smooth' });
+      showToast(`"${itemNome || servico}" selecionado no formulário de orçamento!`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CALCULADORA ESTIMADA DE ORÇAMENTO
+    // -----------------------------------------------------------------------
+    const serviceSelect = document.getElementById('service-type');
+    const areaInput = document.getElementById('area-sqm');
+    const areaBadge = document.getElementById('area-badge');
+    const estimateRange = document.getElementById('estimate-range');
+    const estimateDays = document.getElementById('estimate-days');
+
+    // Faixas referenciais por m² (R$)
+    const rateTable = {
+      'Revestimento em Pedras Naturais': [135, 185],
+      'Pedra Ferro (Filete / Rústica)': [150, 210],
+      'Pedra São Tomé (Piscinas / Pisos)': [125, 175],
+      'Pedra Madeira ou Moledo': [140, 195],
+      'Travertino ou Seixos Naturais': [145, 200],
+      'Pintura Residencial e Comercial': [45, 75],
+      'Efeitos Decorativos': [85, 135],
+      'Projeto Completo (Pedras + Pintura)': [160, 230]
+    };
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function updateEstimate() {
+      const sqm = Math.max(1, parseFloat(areaInput.value) || 1);
+      const service = serviceSelect.value;
+      const [minRate, maxRate] = rateTable[service] || [100, 150];
+
+      const minTotal = sqm * minRate;
+      const maxTotal = sqm * maxRate;
+
+      areaBadge.textContent = `${sqm} m²`;
+      estimateRange.textContent = `${formatBRL(minTotal)} — ${formatBRL(maxTotal)}`;
+
+      const minDays = Math.max(1, Math.ceil(sqm / 12));
+      const maxDays = minDays + 2;
+      estimateDays.textContent = `${minDays} a ${maxDays} dias úteis`;
+    }
+
+    serviceSelect.addEventListener('change', updateEstimate);
+    areaInput.addEventListener('input', updateEstimate);
+    updateEstimate();
+
+    // -----------------------------------------------------------------------
+    // 5. SUBMISSÃO DO FORMULÁRIO DE ORÇAMENTO
+    // -----------------------------------------------------------------------
+    const quoteForm = document.getElementById('quote-form');
+    const quoteConfirmation = document.getElementById('quote-confirmation');
+    const confirmationSummary = document.getElementById('confirmation-summary');
+    const sendViaGmailLink = document.getElementById('send-via-gmail-link');
+
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const location = document.getElementById('client-location').value.trim();
+      const service = serviceSelect.value;
+      const sqm = areaInput.value;
+      const details = document.getElementById('project-details').value.trim();
+      const estimate = estimateRange.textContent;
+
+      if (!name || !phone || !email || !location) {
+        showToast('Por favor, preencha todos os campos obrigatórios (*).', 'error');
+        return;
+      }
+
+      confirmationSummary.innerHTML = `
+        Obrigado, <strong>${name}</strong>! Registramos sua solicitação para <strong>${service}</strong> (${sqm} m²) em <strong>${location}</strong>, com estimativa preliminar de <strong>${estimate}</strong>. Nossa equipe entrará em contato pelo WhatsApp <strong>${phone}</strong> ou e-mail <strong>${email}</strong>.
+      `;
+
+      // Prepara link mailto completo para envio direto ao Gmail oficial
+      const subject = encodeURIComponent(`Orçamento Pedra & Cor — ${service} (${sqm}m²)`);
+      const body = encodeURIComponent(
+        `Olá, Equipe Pedra & Cor!\n\n` +
+        `Gostaria de solicitar um orçamento:\n` +
+        `• Nome: ${name}\n` +
+        `• Telefone/WhatsApp: ${phone}\n` +
+        `• E-mail: ${email}\n` +
+        `• Cidade/Bairro: ${location}\n` +
+        `• Serviço: ${service}\n` +
+        `• Metragem aproximada: ${sqm} m²\n` +
+        `• Estimativa visualizada no site: ${estimate}\n` +
+        `• Detalhes: ${details || 'Não informado'}\n`
+      );
+      sendViaGmailLink.href = `mailto:contato.pedraecor@gmail.com?subject=${subject}&body=${body}`;
+
+      quoteConfirmation.classList.remove('hidden');
+      quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('Orçamento gerado! Você também pode enviá-lo direto para nosso Gmail.');
+    });
+
+    function resetQuoteForm() {
+      quoteForm.reset();
+      areaInput.value = 25;
+      updateEstimate();
+      quoteConfirmation.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. BOTÃO DE COPIAR GMAIL OFICIAL (COM FALLBACK SEGURO)
+    // -----------------------------------------------------------------------
+    const copyGmailBtn = document.getElementById('copy-gmail-btn');
+    const copyGmailLabel = document.getElementById('copy-gmail-label');
+
+    copyGmailBtn.addEventListener('click', () => {
+      const gmail = 'contato.pedraecor@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = gmail;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        copyGmailLabel.textContent = 'Gmail Copiado!';
+        showToast('E-mail contato.pedraecor@gmail.com copiado!');
+        setTimeout(() => {
+          copyGmailLabel.textContent = 'Copiar Gmail';
+        }, 2500);
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente. Selecione o e-mail.', 'error');
+      }
+
+      document.body.removeChild(tempInput);
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. GERAÇÃO DO QR CODE FUNCIONAL NA PALETA DA MARCA (#364148)
+    // -----------------------------------------------------------------------
+    const qrTargetUrl = 'mailto:contato.pedraecor@gmail.com?subject=Or%C3%A7amento%20-%20Pedra%20%26%20Cor';
+    const qrContainer = document.getElementById('qrcode-render');
+
+    window.addEventListener('load', () => {
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+          text: qrTargetUrl,
+          width: 210,
+          height: 210,
+          colorDark: '#364148',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H // Alta correção de erro para suportar o emblema central
+        });
+      }
+    });
+
+    // Download do QR Code em PNG com moldura e emblema da marca
+    document.getElementById('download-qr-btn').addEventListener('click', () => {
+      const sourceCanvas = qrContainer.querySelector('canvas');
+      if (!sourceCanvas) {
+        showToast('QR Code ainda está carregando, tente novamente.', 'error');
+        return;
+      }
+
+      const exportCanvas = document.createElement('canvas');
+      const size = 420;
+      exportCanvas.width = size;
+      exportCanvas.height = size + 70;
+      const ctx = exportCanvas.getContext('2d');
+
+      // Fundo Branco Gelo
+      ctx.fillStyle = '#F4F3EF';
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      // Moldura branca do QR
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(30, 25, 360, 360);
+
+      // Desenha o QR Code ampliado
+      ctx.drawImage(sourceCanvas, 50, 45, 320, 320);
+
+      // Emblema central no PNG exportado
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(178, 173, 64, 64);
+      ctx.strokeStyle = '#B85D3B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(178, 173, 64, 64);
+
+      // Pequenas pedras geométricas no centro do PNG
+      ctx.fillStyle = '#B85D3B';
+      ctx.fillRect(189, 212, 20, 12);
+      ctx.fillStyle = '#C7A882';
+      ctx.fillRect(212, 208, 18, 16);
+      ctx.fillStyle = '#364148';
+      ctx.fillRect(194, 196, 28, 12);
+      ctx.fillStyle = '#B85D3B';
+      ctx.fillRect(200, 183, 18, 10);
+
+      // Texto inferior
+      ctx.fillStyle = '#364148';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PEDRA & COR', size / 2, 422);
+
+      ctx.fillStyle = '#B85D3B';
+      ctx.font = '600 14px Inter, sans-serif';
+      ctx.fillText('contato.pedraecor@gmail.com', size / 2, 446);
+
+      const link = document.createElement('a');
+      link.download = 'QRCode-Pedra-e-Cor.png';
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+
+      showToast('Download do QR Code Pedra & Cor iniciado!');
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. MENU MOBILE & NOTIFICAÇÕES TOAST
+    // -----------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-red-700' : 'bg-ardosia';
+      toast.className = `${bgClass} text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5 transition-all transform translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-terracota shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
